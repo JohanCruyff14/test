@@ -1,0 +1,402 @@
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[margin=2.5cm]{geometry}
+\title{Floquet 缀饰态理论框架与 TDSE 演化方法}
+\author{MoSe$_2$ Floquet Dynamics}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{乘积基 (Product Basis)}
+
+Floquet 理论将含时周期哈密顿量的本征态在 Fourier 基上展开，
+等价于在扩展 Hilbert 空间中引入光子扇区 $|n\rangle$。
+
+乘积基由 Wannier 轨道 $+$ 光子数构成：
+
+\begin{align}
+|\mathrm{VB}, n{=}0\rangle &: \quad |\mathrm{v}_K^\uparrow, 0\rangle,\; |\mathrm{v}_{K'}^\downarrow, 0\rangle \\
+|\mathrm{CB}, n{=}{-}1\rangle &: \quad |\mathrm{c}_K^\uparrow, -1\rangle,\;
+|\mathrm{c}_{K'}^\downarrow, -1\rangle,\;
+|\mathrm{c}_{K'}^\uparrow, -1\rangle,\;
+|\mathrm{c}_{K}^\downarrow, -1\rangle
+\end{align}
+
+共 6 维。VB 全在 $n=0$（零光子），CB 全在 $n=-1$（吸收一个光子）。
+
+\section{Floquet 哈密顿量}
+
+\begin{equation}
+H_F = \begin{bmatrix}
+E_{\mathrm{VB}} & V \\
+V^\dagger & E_{\mathrm{CB}} - \hbar\omega
+\end{bmatrix}
+\end{equation}
+
+\begin{itemize}
+\item 对角块：Wannier 能带 $\pm n\hbar\omega$
+\item 非对角块 $V$：光--物质偶极耦合
+\end{itemize}
+
+\begin{equation}
+V_{ij} = E_0 \, (\hat{\mathbf{e}} \cdot \mathbf{r}_{ij}) \cdot \tfrac{1}{2} \cdot a_{\mathrm{B}}
+\end{equation}
+
+其中 $\mathbf{r}_{ij} = \langle W_i | \hat{\mathbf{r}} | W_j \rangle$
+为偶极矩阵元（三维复矢量），$\hat{\mathbf{e}}$ 为偏振单位矢量：
+
+\begin{align}
+\text{x线偏} &: \quad \hat{\mathbf{e}} = [1, 0, 0] \\
+\sigma_+ \text{ (左旋)} &: \quad \hat{\mathbf{e}} = \frac{1}{\sqrt{2}}[1, +i, 0] \\
+\sigma_- \text{ (右旋)} &: \quad \hat{\mathbf{e}} = \frac{1}{\sqrt{2}}[1, -i, 0]
+\end{align}
+
+圆偏振下 $\hat{\mathbf{e}}$ 是复矢量，取偶极矩阵元的球分量
+$r_{\pm} = r_x \pm i r_y$。
+
+\section{对角化与缀饰态}
+
+$H_F$ 在每时间步对角化：
+
+\begin{equation}
+H_F(t) \, |F_k(t)\rangle = \varepsilon_k(t) \, |F_k(t)\rangle
+\end{equation}
+
+\begin{equation}
+|F_k(t)\rangle = \sum_{a} U_{ak}(t) \, |a\rangle
+\end{equation}
+
+\begin{itemize}
+\item $\varepsilon_k(t)$：Floquet 准能量 (quasi-energy)
+\item $U_{ak}(t) = \langle a | F_k(t) \rangle$：幺正变换矩阵
+\item $|U_{ak}|^2$：缀饰态 $|F_k\rangle$ 中含乘积基 $|a\rangle$ 的概率权重
+\end{itemize}
+
+\subsection{K/K$'$ 谷权重}
+
+\begin{align}
+\text{K valley} &: \quad |U_{\mathrm{v}_K,k}|^2 + |U_{\mathrm{c}_K^\uparrow,k}|^2 + |U_{\mathrm{c}_K^\downarrow,k}|^2 \\
+\text{K$'$ valley} &: \quad |U_{\mathrm{v}_{K'},k}|^2 + |U_{\mathrm{c}_{K'}^\downarrow,k}|^2 + |U_{\mathrm{c}_{K'}^\uparrow,k}|^2
+\end{align}
+
+\subsection{时间反演与偏振}
+
+线偏光下 $H_F$ 保持时间反演对称性：
+K 和 K$'$ 谷感受到同等耦合强度，缀饰态准能量成对简并。
+
+圆偏光打破时间反演对称性：
+$\sigma_+$ 优先耦合 K 谷（$r_+$ 选择定则），
+$\sigma_-$ 优先耦合 K$'$ 谷（$r_-$ 选择定则），
+简并劈裂。
+
+\subsection{6×6 矩阵结构与振荡频率}
+
+Floquet 哈密顿量 $H_F$ 是 $6\times 6$ 厄米矩阵：
+
+\begin{equation}
+H_F =
+\begin{bmatrix}
+E_{\mathrm{v}_K} & 0 & V_{11} & V_{12} & V_{13} & V_{14} \\
+0 & E_{\mathrm{v}_{K'}} & V_{21} & V_{22} & V_{23} & V_{24} \\
+V_{11}^* & V_{21}^* & E_{\mathrm{c}_K^\uparrow}-\hbar\omega & 0 & 0 & 0 \\
+V_{12}^* & V_{22}^* & 0 & E_{\mathrm{c}_{K'}^\downarrow}-\hbar\omega & 0 & 0 \\
+V_{13}^* & V_{23}^* & 0 & 0 & E_{\mathrm{c}_{K'}^\uparrow}-\hbar\omega & 0 \\
+V_{14}^* & V_{24}^* & 0 & 0 & 0 & E_{\mathrm{c}_K^\downarrow}-\hbar\omega
+\end{bmatrix}
+\end{equation}
+
+或写成分块形式：
+\begin{equation}
+H_F =
+\begin{bmatrix}
+\mathbf{E}_{\mathrm{VB}}^{2\times 2} & \mathbf{V}^{2\times 4} \\[4pt]
+\mathbf{V}^{\dagger\, 4\times 2} & \mathbf{E}_{\mathrm{CB}}^{4\times 4} - \hbar\omega\,\mathbf{I}
+\end{bmatrix}
+\end{equation}
+
+偶极耦合矩阵元（下标 $i$ 跑遍 VB，$j$ 跑遍 CB）：
+\begin{equation}
+V_{ij} = E_0 \cdot \tfrac{1}{2} \cdot a_{\mathrm{B}} \cdot (\hat{\mathbf{e}} \cdot \mathbf{r}_{ij})
+\end{equation}
+
+对角化：
+\begin{equation}
+H_F |F_k\rangle = \varepsilon_k |F_k\rangle, \qquad k = 0,\dots,5
+\end{equation}
+
+\subsubsection*{振荡频率的推导}
+
+初态 $|\mathrm{v}_K^\uparrow,0\rangle$ 在缀饰基下展开：
+\begin{equation}
+|\mathrm{v}_K^\uparrow,0\rangle = \sum_k U_{\mathrm{v}_K,k}^* \, |F_k\rangle
+\end{equation}
+
+时间演化：
+\begin{equation}
+|\psi(t)\rangle = \sum_k U_{\mathrm{v}_K,k}^* \, e^{-i\varepsilon_k t/\hbar} \, |F_k\rangle
+\end{equation}
+
+在乘积基 $|a\rangle$ 上的概率为：
+\begin{equation}
+P_a(t) = |\langle a|\psi(t)\rangle|^2
+       = \Big|\sum_k U_{ak} \, U_{\mathrm{v}_K,k}^* \, e^{-i\varepsilon_k t/\hbar}\Big|^2
+\end{equation}
+
+展开后：
+\begin{equation}
+P_a(t) = \sum_{k,l} U_{ak} U_{al}^* \, U_{\mathrm{v}_K,k}^* U_{\mathrm{v}_K,l} \,
+         e^{-i(\varepsilon_k - \varepsilon_l)t/\hbar}
+\end{equation}
+
+乘积基占据数以频率 $\omega_{kl} = |\varepsilon_k - \varepsilon_l|/\hbar$ 振荡，
+振幅正比于 $|U_{ak}U_{\mathrm{v}_K,k}| \cdot |U_{al}U_{\mathrm{v}_K,l}|$。
+
+\begin{quote}
+\textbf{简化理解}：若初态 $|\mathrm{v}_K^\uparrow,0\rangle$ 主要由两个缀饰态
+$|F_p\rangle$ 和 $|F_q\rangle$ 贡献（其余权重可忽略），则
+\begin{equation}
+P_{\mathrm{VB}}(t) \approx \cos^2(\omega_{pq} t/2), \qquad
+\omega_{pq} = |\varepsilon_p - \varepsilon_q|/\hbar
+\end{equation}
+
+在共振条件下 $(\hbar\omega \approx E_{\rm gap})$，
+$\varepsilon_p - \varepsilon_q \approx 2|V_{\rm eff}|$，其中有效耦合为初态谷通道上的方均根：
+\begin{equation}
+|V_{\rm eff}|^2 = \sum_{j \in \text{CB, same valley}} |V_{\mathrm{v}_K,j}|^2
+\end{equation}
+
+因此 $\omega_{\rm osc} \approx 2|V_{\rm eff}|/\hbar$。
+$|V_{\rm eff}|$ 在三偏振下不同：
+$\sigma_-$ 耦合 K 谷最强（$\omega$ 最大），
+$\sigma_+$ 耦合 K 谷最弱（$\omega$ 最小），
+线偏居中。
+\end{quote}
+
+\section{缀饰态 NAC}
+
+\subsection{乘积基 NAC}
+
+声子（核运动）引起的非绝热耦合：
+
+\begin{equation}
+d^{\mathrm{prod}}_{ab} = \langle W_a, n | \nabla_R | W_b, m \rangle \cdot \dot{R}
+ = d^{\mathrm{WN}}_{ij} \cdot \delta_{nm}
+\end{equation}
+
+不同光子扇区之间 $\delta_{0,-1}=0$，NAC 严格为零。
+乘积基 NAC 分块对角：
+
+\begin{equation}
+d_{\mathrm{prod}} = \begin{bmatrix}
+d_{\mathrm{VB}}(2\times 2) & 0 \\
+0 & d_{\mathrm{CB}}(4\times 4)
+\end{bmatrix}
+\end{equation}
+
+\subsection{幺正变换到缀饰态}
+
+\begin{equation}
+d^{F} = U^\dagger \, d_{\mathrm{prod}} \, U
+\end{equation}
+
+\subsection{总 NAC (含 dressing)}
+
+\begin{equation}
+d^{\mathrm{total}} = d^{F} \;+\; d^{\mathrm{dressing}}
+\end{equation}
+
+$d^{\mathrm{dressing}}$ 来自 $U(R)$ 随核运动的变化：
+光耦合 $V(R)$ 随原子位移改变 $\to$
+缀饰态"配方"随 $R$ 漂移 $\to$ 构成额外的非绝热耦合。
+从 $U(t)$ 和 $U(t{+}\Delta t)$ 的重叠直接计算：
+
+\begin{equation}
+d^{\mathrm{total}} = \frac{S - S^\dagger}{2\Delta t},
+\quad S = U^\dagger(t)\,U(t{+}\Delta t)
+\end{equation}
+
+\section{TDSE 演化 (绝热基)}
+
+电子波函数在缀饰基展开：
+
+\begin{equation}
+|\psi(t)\rangle = \sum_{k} c_k(t) \, |F_k(t)\rangle
+\end{equation}
+
+\subsection{有效哈密顿量}
+
+\begin{equation}
+H_{\mathrm{eff}}(t) = \mathrm{diag}(\varepsilon_0,\ldots,\varepsilon_5)
+ - i\hbar \, d^{\mathrm{total}}(t)
+\end{equation}
+
+\begin{itemize}
+\item $\mathrm{diag}(\varepsilon_k)$：光耦合已对角化，
+  缀饰态间占据转移体现 Rabi 振荡
+\item $-i\hbar d^{\mathrm{total}}$：声子驱动非绝热跃迁
+\item 光与声子角色在绝热基下完全分离
+\end{itemize}
+
+\subsection{时间演化}
+
+\begin{equation}
+\mathbf{c}(t+\Delta t) = \exp\!\left(-\frac{i}{\hbar} H_{\mathrm{eff}}(t) \Delta t\right) \mathbf{c}(t)
+\end{equation}
+
+\section{从缀饰态投影回乘积基}
+
+TDSE 演化给出的是缀饰态占据系数 $c_k(t)$，但缀饰态 $|F_k\rangle$
+本身不是物理观测量——它只是一组辅助基。要得到有物理意义的量（如谷占据、
+VB/CB 占据），必须投影回乘积基。
+
+\subsection{基本关系}
+
+乘积基 $|a\rangle$ 和缀饰态 $|F_k\rangle$ 通过 $U$ 矩阵联系：
+
+\begin{equation}
+|F_k\rangle = \sum_{a} U_{ak} \, |a\rangle
+\qquad\Longleftrightarrow\qquad
+|a\rangle = \sum_{k} U_{ak}^* \, |F_k\rangle
+\end{equation}
+
+电子波函数：
+
+\begin{equation}
+|\psi(t)\rangle = \sum_{k} c_k(t) \, |F_k(t)\rangle
+\end{equation}
+
+将近变换式代入：
+
+\begin{align}
+|\psi(t)\rangle
+&= \sum_{k} c_k(t) \sum_{a} U_{ak}(t) \, |a\rangle \nonumber\\
+&= \sum_{a} \underbrace{\Big(\sum_{k} U_{ak}(t) \, c_k(t)\Big)}_{b_a(t)} |a\rangle
+\end{align}
+
+乘积基系数（一个矩阵乘向量）：
+
+\begin{equation}
+\boxed{b_a(t) = \sum_{k} U_{ak}(t) \, c_k(t)}
+\quad\Longleftrightarrow\quad
+\boxed{\mathbf{b}(t) = \mathbf{U}(t) \, \mathbf{c}(t)}
+\end{equation}
+
+\subsection{乘积基占据数}
+
+$b_a(t)$ 的物理含义：电子波函数在乘积基 $|a\rangle$ 上的概率幅。
+模方即占据概率：
+
+\begin{equation}
+P_a(t) = |b_a(t)|^2 = \big|\sum_{k} U_{ak}(t) \, c_k(t)\big|^2
+\end{equation}
+
+6 个乘积基态的占据数之和为 1（概率守恒）。
+
+\subsection{谷分辨占据数}
+
+乘积基的 6 个态按谷归属分为两组：
+
+\begin{align}
+\text{K 谷}: &\quad |\mathrm{v}_K^\uparrow, 0\rangle\;(a=0),\quad
+|\mathrm{c}_K^\uparrow, -1\rangle\;(a=2),\quad
+|\mathrm{c}_K^\downarrow, -1\rangle\;(a=5) \\
+\text{K$'$ 谷}: &\quad |\mathrm{v}_{K'}^\downarrow, 0\rangle\;(a=1),\quad
+|\mathrm{c}_{K'}^\downarrow, -1\rangle\;(a=3),\quad
+|\mathrm{c}_{K'}^\uparrow, -1\rangle\;(a=4)
+\end{align}
+
+谷占据数为各谷内基的占据之和：
+
+\begin{align}
+Q_K(t)  &= P_{\mathrm{v}_K}(t) + P_{\mathrm{c}_K^\uparrow}(t) + P_{\mathrm{c}_K^\downarrow}(t) \\
+Q_{K'}(t) &= P_{\mathrm{v}_{K'}}(t) + P_{\mathrm{c}_{K'}^\downarrow}(t) + P_{\mathrm{c}_{K'}^\uparrow}(t)
+\end{align}
+
+VB/CB 分辨：
+
+\begin{align}
+Q_{\mathrm{VB}}(t) &= P_{\mathrm{v}_K}(t) + P_{\mathrm{v}_{K'}}(t) \\
+Q_{\mathrm{CB}}(t) &= P_{\mathrm{c}_K^\uparrow}(t) + P_{\mathrm{c}_{K'}^\downarrow}(t)
++ P_{\mathrm{c}_{K'}^\uparrow}(t) + P_{\mathrm{c}_K^\downarrow}(t)
+\end{align}
+
+谷极化：
+
+\begin{equation}
+\eta(t) = \frac{Q_K(t) - Q_{K'}(t)}{Q_K(t) + Q_{K'}(t)}
+\end{equation}
+
+$\eta > 0$ 表明电子偏向 K 谷，$\eta < 0$ 偏向 K$'$ 谷。
+
+\section{初态选择：如何在缀饰基中表示 $|\mathrm{v}_K^\uparrow, 0\rangle$}
+
+\subsection{问题}
+
+TDSE 在缀饰态基执行，演化变量是 $c_k(t)$。但我们希望电子从
+乘积基 $|\mathrm{v}_K^\uparrow, 0\rangle$ 出发——
+即初始时刻 (a) 电子在 K 谷 VB，(b) 物理初态三偏振统一。
+
+不能简单地设 $c_0(0)=1$（初态不一定是 $|F_0\rangle$）——
+因为 $|F_0\rangle$ 在不同偏振下的谷成分不同（线偏约 37\% VB，
+$sigma_+$ 约 41\% VB），用 $|F_0\rangle$ 做初态相当于三偏振从不同
+物理起点出发，对比没有意义。
+
+\subsection{解法：乘积基态在缀饰基的表示}
+
+利用 $U$ 矩阵的幺正性 $U^\dagger U = I$：
+
+\begin{align}
+|a\rangle &= \sum_k \langle F_k | a \rangle \, |F_k\rangle \nonumber\\
+          &= \sum_k U_{ak}^* \, |F_k\rangle
+\end{align}
+
+对目标态 $|a{=}0\rangle = |\mathrm{v}_K^\uparrow, 0\rangle$：
+
+\begin{equation}
+\boxed{|\mathrm{v}_K^\uparrow, 0\rangle = \sum_{k=0}^{5}
+U_{\mathrm{v}_K,k}^* \, |F_k\rangle}
+\end{equation}
+
+因此缀饰态初始系数为 $U$ 矩阵第一行的复共轭：
+
+\begin{equation}
+\boxed{c_k(0) = U_{\mathrm{v}_K,k}^*(t{=}0)}
+\end{equation}
+
+\begin{itemize}
+\item $U_{\mathrm{v}_K,k}$ 即 $U[0,k]$：$|F_k\rangle$ 在
+  $|\mathrm{v}_K^\uparrow,0\rangle$ 上的展开系数
+\item 归一化自动满足：$\sum_k |c_k|^2 = \sum_k |U_{\mathrm{v}_K,k}|^2 = 1$
+  （$U$ 的行也是正交归一的）
+\end{itemize}
+
+\subsection{三偏振统一性}
+
+不同偏振下 $U_{\mathrm{v}_K,k}(0)$ 的数值不同——这是因为
+$|F_k\rangle$ 的"配方"随 $e$ 矢量变了。但 $c_k(0)$ 总保证
+初态 $= |\mathrm{v}_K^\uparrow, 0\rangle$，物理一致。
+
+代码实现：
+
+\begin{verbatim}
+# 所有偏振统一：c_k(0) = U*[vKu, k] at t=0
+c = U_all[0, 0, :].conj()   # 第一行(指数0)的复共轭
+\end{verbatim}
+
+\subsection{验证}
+
+可以检查 $b_a(0) = \sum_k U_{ak}(0)\,c_k(0)$ 是否回到
+$\delta_{a,0}$（纯 $|\mathrm{v}_K^\uparrow,0\rangle$）：
+
+\begin{align}
+b_a(0) &= \sum_k U_{ak}(0) \, U_{\mathrm{v}_K,k}^*(0) \\
+       &= (U\,U^\dagger)_{a,\mathrm{v}_K}
+        = \delta_{a,\mathrm{v}_K}
+\end{align}
+
+确认为纯乘积基态。
+
+\end{document}
